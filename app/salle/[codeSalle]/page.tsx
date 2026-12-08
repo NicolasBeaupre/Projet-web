@@ -21,7 +21,7 @@ export default async function Page(props: PageProps<'/salle/[codeSalle]'>) {
     if (salle == null || salle?.length == 0) {
 
         erreur = true
-        message = "Cette salle n'existe pas ou ou n'existe plus."
+        message = "Cette salle n'existe pas ou n'existe plus."
     }
     else {
         joueurs = await lireSalleJoueur(salle.id)
