@@ -2,7 +2,7 @@
 
 import { lireUtilisateurAdmin } from '@/app/lib/actionAdmin'
 import { createClient } from '@/lib/supabase/server'
-import { notFound } from 'next/navigation'
+import { notFound, redirect} from 'next/navigation'
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -29,8 +29,10 @@ export default async function Page(props: PageProps<'/compte/detail/[idUser]'>) 
 
     const supabase = await createClient();
     const utilisateur = await lireUtilisateurAdmin(idUser)
+     const { data: { user } } = await supabase.auth.getUser()
     if (utilisateur == null) notFound()
 
+    if (idUser === user?.id) redirect("/compte")
     const dateCreation = new Date(utilisateur?.dateCreation).toLocaleDateString('fr-FR', {
         day: "numeric",
         month: "long",
@@ -63,7 +65,7 @@ export default async function Page(props: PageProps<'/compte/detail/[idUser]'>) 
     const aPagePrecedenteMesQuiz = pageCourranteMesQuiz > 1
     const aProchainePageMesQuiz = pageCourranteMesQuiz < totalPagesMesQuiz
 
-    const { data: { user } } = await supabase.auth.getUser()
+    
     const est_admin = user?.app_metadata?.est_admin
 
 
